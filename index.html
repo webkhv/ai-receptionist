@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Receptionist — Никогда больше не теряйте клиентов из-за пропущенных звонков</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #1a1a2e; line-height: 1.6; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+        
+        /* Hero */
+        .hero { background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%); color: white; padding: 80px 0 60px; text-align: center; }
+        .hero h1 { font-size: 2.8em; margin-bottom: 20px; font-weight: 800; }
+        .hero h1 span { background: linear-gradient(90deg, #667eea, #764ba2); -webkit-background-clip: text; color: transparent; }
+        .hero p { font-size: 1.3em; max-width: 650px; margin: 0 auto 30px; opacity: 0.9; }
+        .hero .stat { display: inline-block; background: rgba(255,255,255,0.1); padding: 12px 24px; border-radius: 12px; margin: 0 8px; font-size: 1.1em; }
+        .hero .stat strong { color: #667eea; font-size: 1.5em; display: block; }
+        .cta-btn { display: inline-block; background: linear-gradient(90deg, #667eea, #764ba2); color: white; padding: 16px 40px; border-radius: 30px; text-decoration: none; font-size: 1.2em; font-weight: 600; margin-top: 20px; transition: transform 0.2s; }
+        .cta-btn:hover { transform: scale(1.05); }
+        
+        /* Sections */
+        section { padding: 60px 0; }
+        section:nth-child(even) { background: #f8f9ff; }
+        h2 { font-size: 2em; text-align: center; margin-bottom: 40px; color: #1a1a2e; }
+        
+        /* Problem */
+        .problem-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+        .problem-card { background: white; padding: 30px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); text-align: center; }
+        .problem-card .icon { font-size: 2.5em; margin-bottom: 16px; }
+        .problem-card h3 { font-size: 1.3em; margin-bottom: 10px; color: #302b63; }
+        .problem-card p { color: #555; }
+        
+        /* Pricing */
+        .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; }
+        .price-card { background: white; padding: 36px 28px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); text-align: center; border: 2px solid transparent; transition: all 0.3s; }
+        .price-card:hover { border-color: #667eea; transform: translateY(-4px); }
+        .price-card.featured { background: linear-gradient(135deg, #0f0c29, #302b63); color: white; border-color: #764ba2; }
+        .price-card h3 { font-size: 1.4em; margin-bottom: 8px; }
+        .price-card .price { font-size: 2.5em; font-weight: 800; margin: 16px 0; }
+        .price-card .price small { font-size: 0.4em; opacity: 0.7; }
+        .price-card ul { list-style: none; margin: 20px 0; text-align: left; }
+        .price-card ul li { padding: 8px 0; border-bottom: 1px solid rgba(0,0,0,0.05); }
+        .price-card.featured ul li { border-bottom-color: rgba(255,255,255,0.1); }
+        
+        /* ROI */
+        .roi-calc { background: linear-gradient(135deg, #0f0c29, #302b63); color: white; border-radius: 20px; padding: 40px; text-align: center; }
+        .roi-calc h2 { color: white; }
+        .roi-row { display: flex; justify-content: center; gap: 40px; margin: 30px 0; flex-wrap: wrap; }
+        .roi-item { text-align: center; }
+        .roi-item label { display: block; font-size: 0.9em; opacity: 0.8; margin-bottom: 8px; }
+        .roi-item input { width: 120px; padding: 12px; border: none; border-radius: 8px; font-size: 1.3em; text-align: center; }
+        .roi-result { font-size: 2em; margin-top: 20px; }
+        .roi-result strong { color: #667eea; }
+        
+        /* Testimonials */
+        .testimonial { background: white; padding: 30px; border-radius: 16px; margin: 20px 0; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+        .testimonial p { font-style: italic; margin-bottom: 12px; }
+        .testimonial .author { font-weight: 600; color: #302b63; }
+        
+        /* Footer */
+        footer { background: #0f0c29; color: white; padding: 30px 0; text-align: center; opacity: 0.9; }
+        
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2em; }
+            .hero .stat { display: block; margin: 8px auto; }
+            .roi-row { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+<section class="hero">
+    <div class="container">
+        <h1>Никогда не теряйте клиентов<br>из-за <span>пропущенных звонков</span></h1>
+        <p>AI-секретарь отвечает на звонки, записывает клиентов и обрабатывает вопросы 24/7 — без зарплаты, без больничных</p>
+        <div>
+            <div class="stat"><strong>35%</strong>звонков без ответа</div>
+            <div class="stat"><strong>$100K+</strong>потеря в год</div>
+            <div class="stat"><strong>24/7</strong>всегда на связи</div>
+        </div>
+        <br>
+        <a href="#pricing" class="cta-btn">Попробовать бесплатно 14 дней →</a>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>Каждый пропущенный звонок — потерянный клиент</h2>
+        <div class="problem-grid">
+            <div class="problem-card">
+                <div class="icon">📞</div>
+                <h3>Без ответа на звонки</h3>
+                <p>35% звонков в малый бизнес остаются без ответа. Каждый неотвеченный звонок — потенциальный клиент, который уйдёт к конкуренту.</p>
+            </div>
+            <div class="problem-card">
+                <div class="icon">💸</div>
+                <h3>Дорогой персонал</h3>
+                <p>Секретарь стоит $1,500-3,000/мес. Плюс налоги, больничные, отпуска. AI-секретарь отвечает на все звонки за $300/мес.</p>
+            </div>
+            <div class="problem-card">
+                <div class="icon">🌙</div>
+                <h3>Нет звонков после часов</h3>
+                <p>20% звонков приходят после рабочего дня. AI отвечает даже ночью, записывает клиентов на завтра и отправляет подтверждение.</p>
+            </div>
+            <div class="problem-card">
+                <div class="icon">⭐</div>
+                <h3>Рейтинг в Google</h3>
+                <p>Быстрота ответа влияет на рейтинг и конверсию. AI отвечает мгновенно, записывает клиентов и повышает вашу репутацию.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>Как это работает</h2>
+        <div class="problem-grid">
+            <div class="problem-card">
+                <div class="icon">1️⃣</div>
+                <h3>Клиент звонит</h3>
+                <p>На ваш номер. AI отвечает за 2 секунды, приветствует и помогает — как живой сотрудник.</p>
+            </div>
+            <div class="problem-card">
+                <div class="icon">2️⃣</div>
+                <h3>AI обрабатывает</h3>
+                <p>Отвечает на вопросы, записывает на приём, перенаправляет сложные запросы. Общение звучит естественно.</p>
+            </div>
+            <div class="problem-card">
+                <div class="icon">3️⃣</div>
+                <h3>Всё записано</h3>
+                <p>Все звонки транскрибируются. Вы получаете отчёт, записи и аналитику. Полный контроль, без сюрпризов.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <div class="roi-calc">
+            <h2>Сколько вы теряете прямо сейчас?</h2>
+            <p style="opacity:0.8; margin-bottom: 20px;">Калькулятор упущенной выгоды</p>
+            <div class="roi-row">
+                <div class="roi-item">
+                    <label>Звонков в день</label>
+                    <input type="number" id="calls" value="30" oninput="calcROI()">
+                </div>
+                <div class="roi-item">
+                    <label>% пропущенных</label>
+                    <input type="number" id="missed" value="35" oninput="calcROI()">
+                </div>
+                <div class="roi-item">
+                    <label>Средний чек ($)</label>
+                    <input type="number" id="avg" value="50" oninput="calcROI()">
+                </div>
+            </div>
+            <div class="roi-result">
+                Потеряно в месяц: <strong id="lost">$15,750</strong>
+            </div>
+            <p style="opacity:0.7; margin-top: 15px;">AI Receptionist стоит $300/мес и спасает 95% этих звонков</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>Отзывы клиентов</h2>
+        <div class="testimonial">
+            <p>"Раньше мы пропускали 40% звонков во время работы. После AI receptionist — ни одного пропущенного за последний месяц."</p>
+            <div class="author">— Стоматология «Улыбка», 3 филиала</div>
+        </div>
+        <div class="testimonial">
+            <p>"AI записывает клиентов даже в 2 часа ночи. Наш доход вырос на 23% за первый месяц."</p>
+            <div class="author">— Салон красоты «Мирелла»</div>
+        </div>
+    </div>
+</section>
+
+<section id="pricing">
+    <div class="container">
+        <h2>Тарифы</h2>
+        <div class="pricing-grid">
+            <div class="price-card">
+                <h3>Review Manager</h3>
+                <p style="color:#666">Управление отзывами</p>
+                <div class="price">$150<small>/мес</small></div>
+                <ul>
+                    <li>✅ Авто-запрос отзывов</li>
+                    <li>✅ AI-ответы на отзывы</li>
+                    <li>✅ Рост рейтинга в Google</li>
+                    <li>✅ Еженедельный отчёт</li>
+                </ul>
+                <a href="mailto:hello@aireception.ai" class="cta-btn" style="padding:12px 28px; font-size:1em;">Начать →</a>
+            </div>
+            <div class="price-card featured">
+                <h3>AI Receptionist</h3>
+                <p style="opacity:0.7">Самый популярный</p>
+                <div class="price">$300<small>/мес</small></div>
+                <ul>
+                    <li>✅ AI-ответ на все звонки</li>
+                    <li>✅ Запись на приём</li>
+                    <li>✅ Транскрипция звонков</li>
+                    <li>✅ Интеграция с календарём</li>
+                    <li>✅ + Review Manager</li>
+                    <li>✅ 14 дней бесплатно</li>
+                </ul>
+                <a href="mailto:hello@aireception.ai" class="cta-btn" style="padding:12px 28px; font-size:1em; background: white; color: #302b63;">Попробовать бесплатно →</a>
+            </div>
+            <div class="price-card">
+                <h3>Full AI Co-pilot</h3>
+                <p style="color:#666">Всё включено</p>
+                <div class="price">$800<small>/мес</small></div>
+                <ul>
+                    <li>✅ AI Receptionist</li>
+                    <li>✅ Review Manager</li>
+                    <li>✅ Marketing Automation</li>
+                    <li>✅ Email & SMS цепочки</li>
+                    <li>✅ Кастомные автоматизации</li>
+                    <li>✅ Приоритетная поддержка</li>
+                </ul>
+                <a href="mailto:hello@aireception.ai" class="cta-btn" style="padding:12px 28px; font-size:1em;">Связаться →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="container" style="text-align:center">
+        <h2>Частые вопросы</h2>
+        <div style="max-width:700px; margin:0 auto; text-align:left">
+            <details style="padding:16px; border-bottom:1px solid #eee; cursor:pointer">
+                <summary style="font-weight:600; font-size:1.1em">Звучит ли AI как робот?</summary>
+                <p style="margin-top:12px; color:#555">Нет. Мы используем новейшие голосовые модели, которые звучат неотличимо от человека. Вы можете послушать демо перед покупкой.</p>
+            </details>
+            <details style="padding:16px; border-bottom:1px solid #eee; cursor:pointer">
+                <summary style="font-weight:600; font-size:1.1em">Можно ли кастомизировать ответы?</summary>
+                <p style="margin-top:12px; color:#555">Да! Мы настраиваем AI под ваш бизнес: услуги, цены, расписание, FAQs. Всё будет звучать как ваш лучший сотрудник.</p>
+            </details>
+            <details style="padding:16px; border-bottom:1px solid #eee; cursor:pointer">
+                <summary style="font-weight:600; font-size:1.1em">Какие языки поддерживаете?</summary>
+                <p style="margin-top:12px; color:#555">Русский, английский и 20+ языков. AI автоматически определяет язык звонящего.</p>
+            </details>
+            <details style="padding:16px; border-bottom:1px solid #eee; cursor:pointer">
+                <summary style="font-weight:600; font-size:1.1em">Как быстро можно запустить?</summary>
+                <p style="margin-top:12px; color:#555">2-3 дня. Мы настраиваем AI под ваш бизнес и даём бесплатный 14-дневный тест.</p>
+            </details>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <p>&copy; 2026 — AI Receptionist. Сделано с ❤️ и AI.</p>
+    </div>
+</footer>
+
+<script>
+function calcROI() {
+    const calls = parseInt(document.getElementById('calls').value) || 30;
+    const missed = parseInt(document.getElementById('missed').value) || 35;
+    const avg = parseInt(document.getElementById('avg').value) || 50;
+    const lostPerMonth = calls * (missed / 100) * avg * 22;
+    document.getElementById('lost').textContent = '$' + lostPerMonth.toLocaleString('en-US');
+}
+calcROI();
+</script>
+
+</body>
+</html>
